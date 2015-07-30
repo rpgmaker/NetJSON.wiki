@@ -41,19 +41,21 @@
 
 **Supported Methods**:
 
-	Serialize<T>(T value)
+	string Serialize<T>(T value)
 
-	Serialize<T>(T value, TextWriter writer)
+	void Serialize<T>(T value, TextWriter writer)
+              - Write the result of serializing T into the specific writer object
 
-	Serialize(Type type, object value)
+	string Serialize(Type type, object value)
 
-	Deserialize<T>(string value)
+	T Deserialize<T>(string value)
 
-	Deserialize<T>(TextReader reader)
+	T Deserialize<T>(TextReader reader)
+              - Reads content of reader and deserialize into T object 
 
-	Deserialize(Type type, string value)
+	object Deserialize(Type type, string value)
 
-	DeserializeObject(string json)
+	object DeserializeObject(string json)
 		- This method allows you to generate a recursive Dictionary<string, object> representation of the json string
 		
 	GenerateTypesInto(string asmName, params Type[] types)
