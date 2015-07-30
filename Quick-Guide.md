@@ -1,0 +1,63 @@
+**Supported .Net Version**:
+
+	3.5 - 4.x Net Framework
+
+**Supported Types**:
+
+	Tuple
+	Expando (4.x Net Framework)
+	Any IDictionary implementing IEnumerable<KeyValuePair<K,V>
+		- E.x ConcurrentDictionary, HashSet, Dictionary, SortedDictionary, and e.t.c
+	Dictionary<String, Object>
+		- Value(Object) supported Dictionary<string, object>, IList, Primitive Types, and Enums	
+	Primitive Type (Including byte[], Guid, Timespan, DateTime, e.t.c)
+	Struct and Class (Only public properties and fields are supported)
+		
+	
+**Supported Options**:
+
+	NetJSON.DateFormat = Default | ISO | EpochTime (default: Default)
+		- Default: Generate the standard json date representation "\Date(value)"
+		- ISO: Generate iso format of date using ISO 8601 e.x 2015-07-29T14:59:08Z
+		- EpochTime: Generate a unix representation of the date
+	
+	NetJSON.UseEnumString = true | false (default: false)
+		- It will convert enum to their string name representation rather than using the value.
+		
+	NetJSON.IncludeFields = true | false (default: false)
+		- Include fields in serialization if value is true
+		
+	NetJSON.SkipDefaultValue = true | false (default: true)
+		- Ignore serialization of value of primitive type and reference type therefore reducing the generated payload
+		- E.x. Nullable<int> will be serialize with the value of 0 if it is set. But if it is not set then it will never be serialized
+		
+	NetJSON.CaseSensitive = true | false (default: true)
+		- Allow serialization of mix case for properties and fields if enabled
+		
+	NetJSON.GenerateAssembly = true | false (default: false)
+		- Allow outputting the generated assembly used for serializing and deserializing the class
+		- Naming convention: <NameOfType>Class. E.x. Foo will become FooClass
+	
+
+**Supported Methods**:
+
+	Serialize<T>(T value)
+
+	Serialize<T>(T value, TextWriter writer)
+
+	Serialize(Type type, object value)
+
+	Deserialize<T>(string value)
+
+	Deserialize<T>(TextReader reader)
+
+	Deserialize(Type type, string value)
+
+	DeserializeObject(string json)
+		- This method allows you to generate a recursive Dictionary<string, object> representation of the json string
+		
+	GenerateTypesInto(string asmName, params Type[] types)
+		- This method allows you to specify a list of types you would like to serialize and deserialize  and output an assembly which will contain the code that can be reference for precompile serialization code
+		- Using this method allow you to avoid the initial cost of generating the classes needed to serialize your objects
+		
+	
