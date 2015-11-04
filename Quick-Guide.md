@@ -12,6 +12,9 @@
 		- Value(Object) supported Dictionary<string, object>, IList, Primitive Types, and Enums	
 	Primitive Type (Including byte[], Guid, Timespan, DateTime, e.t.c)
 	Struct and Class (Only public properties and fields are supported)
+        Automatic quote detection
+        Support renaming property/field names used for both serialization and deserialization using [NetJSONProperty] attribute
+        Serialization of Type class
 		
 	
 **Supported Options**:
@@ -37,7 +40,12 @@
 	NetJSON.GenerateAssembly = true | false (default: false)
 		- Allow outputting the generated assembly used for serializing and deserializing the class
 		- Naming convention: <NameOfType>Class. E.x. Foo will become FooClass
+
+        NetJSON.QuoteType = Single | Double (default: Double)
+                - Determine whether to serialize json property/field using single or double quotes
 	
+        NetJSON.UseStringOptimization = true | false (default: true)
+                - Allow NetJSON to automatically try to skip noise in json that requires reading character by character value
 
 **Supported Methods**:
 
@@ -61,5 +69,8 @@
 	GenerateTypesInto(string asmName, params Type[] types)
 		- This method allows you to specify a list of types you would like to serialize and deserialize  and output an assembly which will contain the code that can be reference for precompile serialization code
 		- Using this method allow you to avoid the initial cost of generating the classes needed to serialize your objects
+
+        RegisterTypeSerializer<T>(Func<T, string> serializeFunc)
+                 - This method allows you to register method that can be used for custom serialization of primitive type use for object type when dealing with scenario such as serializing Dictionary<string, object> or any specific object type
 		
 	
