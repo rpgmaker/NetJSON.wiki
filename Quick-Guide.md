@@ -13,8 +13,8 @@
 	Primitive Type (Including byte[], Guid, Timespan, DateTime, e.t.c)
 	Struct and Class (Only public properties and fields are supported)
         Automatic quote detection
-        Support renaming property/field names used for both serialization and deserialization using [NetJSONProperty] attribute
-        Serialization of Type class
+      Support renaming property/field names used for both serialization and deserialization using [NetJSONProperty] attribute
+      Serialization of Type class
 		
 	
 **Supported Options**:
