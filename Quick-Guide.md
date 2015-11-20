@@ -23,6 +23,12 @@
 		- Default: Generate the standard json date representation "\Date(value)"
 		- ISO: Generate iso format of date using ISO 8601 e.x 2015-07-29T14:59:08Z
 		- EpochTime: Generate a unix representation of the date
+     
+        NetJSON.TimeZoneFormat = Unspecified | Utc | Local (default: Unspecified)
+                - This allows you to include the timezone information as part of serialization
+
+        NetJSON.ShareAssembly = true | false (default: true)
+                - This option allows NetJSON to place all types needed for serialization/deserialization in other to avoid the cost of generating multiple assemblies within the runtime
 	
 	NetJSON.UseEnumString = true | false (default: false)
 		- It will convert enum to their string name representation rather than using the value.
