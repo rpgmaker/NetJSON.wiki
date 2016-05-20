@@ -52,6 +52,8 @@
 	
         NetJSON.UseStringOptimization = true | false (default: true)
                 - Allow NetJSON to automatically try to skip noise in json that requires reading character by character value
+        NetJSONSettings.Format = Default | Prettify (default: Default)
+                - Allow NetJSON to format the generated json in a readable format when option is Prettify
 
 **Supported Methods**:
 
