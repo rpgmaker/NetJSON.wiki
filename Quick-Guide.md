@@ -23,6 +23,9 @@
 		- Default: Generate the standard json date representation "\Date(value)"
 		- ISO: Generate iso format of date using ISO 8601 e.x 2015-07-29T14:59:08Z
 		- EpochTime: Generate a unix representation of the date
+   
+        NetJSON.DateStringFormat = default: Null
+                 - This allows customization of date formatting and ignore other formatting option when specified.
      
         NetJSON.TimeZoneFormat = Unspecified | Utc | Local (default: Unspecified)
                 - This allows you to include the timezone information as part of serialization
