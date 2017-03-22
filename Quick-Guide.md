@@ -1,6 +1,8 @@
 **Supported .Net Version**:
 
 	3.5 - 4.x Net Framework
+        .Net Core (.Net Standard 1.6+)
+
 
 **Supported Types**:
 
