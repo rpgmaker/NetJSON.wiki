@@ -60,6 +60,12 @@
         NetJSONSettings.Format = Default | Prettify (default: Default)
                 - Allow NetJSON to format the generated json in a readable format when option is Prettify
 
+        NetJSON.SerializeAs
+                - Allow specifying a custom delegate to determine the names to use for the field/property during serialization
+
+        NetJSON.CanSerialize
+                - Allow specifying a custom delegate to implement custom attribute and other features to allow additional functionality such as Ignoring fields/properties, and etc
+
 **Supported Methods**:
 
 	string Serialize<T>(T value)
