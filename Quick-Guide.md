@@ -75,6 +75,9 @@
 
 	string Serialize(Type type, object value)
 
+        string SerializeObject(object value, NetJSONSettings settings)
+               - Allow serialization using underlying object type of specified value
+
 	T Deserialize<T>(string value)
 
 	T Deserialize<T>(TextReader reader)
