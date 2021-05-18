@@ -2,6 +2,7 @@
 
 	3.5 - 4.x Net Framework
         .Net Core (.Net Standard 1.6+)
+        .NET 5
 
 
 **Supported Types**:
